@@ -1,0 +1,27 @@
+# Virtual environments
+venv/
+.venv/
+
+# IDE & OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Python cache & test artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Reports (keep directory tracked)
+reports/*
+!reports/.gitkeep
+allure-results/
+allure-report/
+
+# Local environment secrets
+.env
+.env.local
