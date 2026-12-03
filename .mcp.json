@@ -1,0 +1,33 @@
+{
+  "mcpServers": {
+    "playwright": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@playwright/mcp@latest",
+        "--headless"
+      ],
+      "description": "Інспекція DOM, перевірка CSS/data-test локаторів та жива діагностика UI на Swag Labs."
+    },
+    "sqlite-qa": {
+      "command": "uvx",
+      "args": [
+        "mcp-server-sqlite",
+        "--db-path",
+        "./reports/qa_test_state.db"
+      ],
+      "description": "Перевірка стану локальної тестової БД та аудиту тестових даних."
+    },
+    "github": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-github"
+      ],
+      "env": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "${GITHUB_PERSONAL_ACCESS_TOKEN}"
+      },
+      "description": "Автоматичне рев'ю Pull Request та створення Jira/GitHub Issue за результатами /analyze-fail."
+    }
+  }
+}
