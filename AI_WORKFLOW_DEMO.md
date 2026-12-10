@@ -160,8 +160,22 @@ AssertionError: Ціни мають бути відсортовані за зр�
 
 ---
 
-## 5. Підсумок повного прогону автотестів
-- **Pytest (API + UI POM):** `15 passed in 43.42s` (8 API тестів + 7 UI тестів).
+## 5. Комплексні E2E-сценарії (>10 дій кожен)
+
+У модулі `tests/ui/test_complex_e2e_scenarios.py` (на базі Page Objects `LoginPage`, `InventoryPage`, `ProductDetailPage`, `CartPage`, `CheckoutPage`) реалізовано **5 комплексних наскрізних сценаріїв**, кожен із яких містить **12–13 атомарних дій**, задокументованих через `@allure.step`:
+
+| ID | Тест-функція | К-сть дій | Покритий бізнес-потік |
+|---|---|---|---|
+| E2E-01 | `test_e2e_01_multi_item_checkout_full_cycle` | **13 дій** | Логін → перевірка 6 товарів → сортування `lohi` → додавання 3 товарів → кошик → заповнення доставки → перевірка `Item total + Tax = Total` → `Finish` → `Back Home` → обнулення кошика |
+| E2E-02 | `test_e2e_02_product_detail_cart_editing_and_cancel_recovery` | **12 дій** | Логін → сортування `za` → картка товару → перевірка опису й ціни → додавання з картки → `Back to products` → додавання 2-го товару → видалення 1-го в кошику → `Continue Shopping` → додавання 3-го → `Checkout` → `Cancel` із перевіркою збереження кошика |
+| E2E-03 | `test_e2e_03_form_validation_and_error_recovery_flow` | **12 дій** | Негативна валідація порожнього логіну → закриття банера `X` → `locked_out_user` → відновлення (`standard_user`) → кошик → послідовна валідація порожніх `First Name`, `Last Name`, `Postal Code` → заповнення всіх полів → `Overview` → `Finish` |
+| E2E-04 | `test_e2e_04_session_reset_logout_and_access_control` | **12 дій** | Логін → додавання 2 товарів → Burger Menu → `Reset App State` → закриття меню → перевірка `0` → `refresh` → перевірка збереження `0` → `Logout` → перевірка форми входу → прямий перехід на `/inventory.html` → перевірка блокування доступу |
+| E2E-05 | `test_e2e_05_all_sort_modes_and_cross_page_price_consistency` | **12 дій** | Логін → перевірка всіх 4 режимів сортування (`az`, `za`, `lohi`, `hilo`) → вибір найдорожчого товару → картка товару (збіг назви/ціни) → додавання з картки → кошик (збіг ціни) → чекаут → перевірка `Item total == ціна каталогу` і `Total` → `Finish` |
+
+---
+
+## 6. Підсумок повного прогону автотестів
+- **Pytest (API + UI POM + 5 комплексних E2E-сценаріїв >10 дій):** `20 passed` (8 API + 7 UI smoke/negative + 5 комплексних E2E-сценаріїв).
 - **Behave (BDD Gherkin):** `1 feature passed, 3 scenarios passed, 9 steps passed`.
-- **Flake8 & Quality Hook:** `0 errors`, усі 11 Python-модулів відповідають PEP 8 та QA-правилам.
+- **Flake8 & Quality Hook:** `0 errors`, усі 14 Python-модулів відповідають PEP 8 та QA-правилам.
 - **Allure Report:** успішно згенеровано в `reports/allure-report`.

@@ -30,10 +30,10 @@ qa-ai-project/
 │       ├── lint_and_check.py        # PostToolUse: flake8 + AST-перевірка QA-антипатернів
 │       ├── run_affected_tests.py    # Stop: запуск pytest та behave --dry-run
 │       └── run_affected_tests.sh    # Shell-обгортка для CI/Unix
-├── pages/                           # Page Object Model (BasePage, LoginPage, InventoryPage, CartPage)
+├── pages/                           # Page Object Model (BasePage, LoginPage, InventoryPage, ProductDetailPage, CartPage, CheckoutPage)
 ├── utils/                           # Логування та генерація тестових даних
 ├── tests/
-│   ├── ui/                          # UI автотести Swag Labs (Selenium + POM)
+│   ├── ui/                          # UI автотести Swag Labs (Selenium + POM + 5 комплексних E2E-сценаріїв >10 дій)
 │   └── api/                         # REST API автотести JSONPlaceholder (requests)
 ├── features/                        # BDD-сценарії Gherkin та кроки behave
 ├── .github/workflows/qa-ai-ci.yml   # GitHub Actions CI/CD пайплайн

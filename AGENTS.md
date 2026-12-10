@@ -33,7 +33,7 @@ qa-ai-project/
 │       ├── lint_and_check.py        # PostToolUse: flake8 + перевірка QA-антипатернів
 │       ├── run_affected_tests.py    # Stop / Verification: запуск тестів і behave --dry-run
 │       └── run_affected_tests.sh    # Shell-обгортка для Linux/macOS/CI
-├── pages/                           # Page Object класи (BasePage, LoginPage, InventoryPage, CartPage)
+├── pages/                           # Page Object класи (BasePage, LoginPage, InventoryPage, ProductDetailPage, CartPage, CheckoutPage)
 ├── utils/                           # Генерація тестових даних та конфігурація логування
 ├── tests/
 │   ├── ui/                          # UI автотести (Selenium + POM + pytest)
