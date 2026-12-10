@@ -14,6 +14,32 @@ from utils.logger import get_logger
 logger = get_logger("conftest")
 
 
+def _resolve_chromedriver_service() -> Service:
+    """Resolve ChromeDriver path safely across Windows, Docker, and GitHub Actions."""
+    chromedriver_path = os.getenv("CHROMEDRIVER_PATH")
+    if chromedriver_path and os.path.isfile(chromedriver_path):
+        return Service(chromedriver_path)
+
+    chrome_webdriver_dir = os.getenv("CHROMEWEBDRIVER")
+    if chrome_webdriver_dir:
+        candidate = os.path.join(chrome_webdriver_dir, "chromedriver")
+        if os.path.isfile(candidate):
+            return Service(candidate)
+
+    try:
+        installed = ChromeDriverManager().install()
+        if installed and os.path.basename(installed).startswith("chromedriver"):
+            return Service(installed)
+        if installed:
+            sibling = os.path.join(os.path.dirname(installed), "chromedriver")
+            if os.path.isfile(sibling):
+                return Service(sibling)
+    except Exception as exc:
+        logger.warning("webdriver-manager fallback до Selenium Manager: %s", exc)
+
+    return Service()
+
+
 def create_chrome_driver() -> webdriver.Chrome:
     """Create a configured Chrome WebDriver honoring the HEADLESS environment variable."""
     options = Options()
@@ -22,11 +48,15 @@ def create_chrome_driver() -> webdriver.Chrome:
         options.add_argument("--headless=new")
         options.add_argument("--no-sandbox")
         options.add_argument("--disable-dev-shm-usage")
+        options.add_argument("--disable-gpu")
         options.add_argument("--window-size=1920,1080")
 
+    options.add_argument("--disable-notifications")
+    options.add_argument("--disable-extensions")
     prefs = {
         "credentials_enable_service": False,
         "profile.password_manager_enabled": False,
+        "profile.password_manager_leak_detection": False,
     }
     options.add_experimental_option("prefs", prefs)
 
@@ -34,12 +64,7 @@ def create_chrome_driver() -> webdriver.Chrome:
     if chrome_bin and os.path.exists(chrome_bin):
         options.binary_location = chrome_bin
 
-    chromedriver_path = os.getenv("CHROMEDRIVER_PATH")
-    if chromedriver_path and os.path.exists(chromedriver_path):
-        service = Service(chromedriver_path)
-    else:
-        service = Service(ChromeDriverManager().install())
-
+    service = _resolve_chromedriver_service()
     driver = webdriver.Chrome(service=service, options=options)
     if not headless:
         driver.maximize_window()

@@ -2,6 +2,7 @@
 
 from typing import List, Tuple
 import allure
+from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.remote.webdriver import WebDriver
 from selenium.webdriver.remote.webelement import WebElement
 from selenium.webdriver.support import expected_conditions as EC
@@ -44,8 +45,15 @@ class BasePage:
     def type_text(self, locator: Locator, text: str) -> None:
         self.logger.debug("Введення тексту у поле: %s", locator)
         element = self.find(locator)
+        element.click()
+        element.send_keys(Keys.CONTROL + "a")
+        element.send_keys(Keys.BACKSPACE)
         element.clear()
-        element.send_keys(text)
+        if text:
+            element.send_keys(text)
+
+    def wait_until_invisible(self, locator: Locator) -> bool:
+        return bool(self.wait.until(EC.invisibility_of_element_located(locator)))
 
     def get_text(self, locator: Locator) -> str:
         return self.find(locator).text.strip()

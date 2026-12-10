@@ -83,6 +83,7 @@ class InventoryPage(BasePage):
     @allure.step("Закрити бокове меню навігації")
     def close_burger_menu(self) -> None:
         self.click(self.BURGER_CLOSE_BTN)
+        self.wait_until_invisible(self.RESET_APP_LINK)
 
     @allure.step("Скинути стан застосунку (Reset App State)")
     def reset_app_state(self) -> None:
