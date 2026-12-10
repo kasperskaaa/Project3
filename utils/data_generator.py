@@ -19,3 +19,15 @@ def generate_post_payload(user_id: int = 1) -> Dict[str, object]:
         "body": f"Generated test content for reliability verification ({suffix}).",
         "userId": user_id,
     }
+
+
+def generate_checkout_customer() -> Dict[str, str]:
+    """Generate isolated customer shipping data for Swag Labs checkout."""
+    first_names = ["Anastasiia", "Olena", "Taras", "Ihor", "Sofiia"]
+    last_names = ["Kasperska", "Shevchenko", "Kovalenko", "Bondar", "Melnyk"]
+    postal_code = str(random.randint(10000, 99999))
+    return {
+        "first_name": f"{random.choice(first_names)}_{random_suffix(3)}",
+        "last_name": f"{random.choice(last_names)}_{random_suffix(3)}",
+        "postal_code": postal_code,
+    }
